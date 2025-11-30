@@ -27,9 +27,22 @@ export default function ResultsCard({ result, period }: ResultsCardProps) {
 
     return (
         <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 sticky top-8">
-            <h3 className="text-2xl font-bold text-slate-800 mb-6 border-b border-slate-100 pb-4">
-                Results
-            </h3>
+            <div className="flex justify-between items-center mb-6 border-b border-slate-100 pb-4">
+                <h3 className="text-2xl font-bold text-slate-800">
+                    Results
+                </h3>
+                <button
+                    onClick={() => window.print()}
+                    className="no-print flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M6 9V2h12v7" />
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                        <path d="M6 14h12v8H6z" />
+                    </svg>
+                    Print / Save PDF
+                </button>
+            </div>
 
             <div className="space-y-4">
                 <ResultRow
